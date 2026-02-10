@@ -2,3 +2,12 @@
 ```
 ssh kt91875@teach.gacrc.uga.edu
 ```
+Create a new directory
+```
+mkdir Exercise_1
+```
+dowload the fasta files
+```
+scp ./Fasta_1.txt.txt kt91875@txfer.gacrc.uga.edu://scratch/kt91875/Exercise_1
+scp ./Fasta_2.txt.txt kt91875@txfer.gacrc.uga.edu://scratch/kt91875/Exercise_1
+```
