@@ -1,4 +1,4 @@
-Download zebrafish protein sequences 
+#Download zebrafish protein sequences 
 ```
 curl -o zebrafish.1.protein.faa.gz -L https://osf.io/68mgf/download
 ```
