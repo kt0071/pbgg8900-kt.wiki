@@ -1,4 +1,4 @@
-#Download zebrafish protein sequences 
+Download zebrafish protein sequences 
 ```
 curl -o zebrafish.1.protein.faa.gz -L https://osf.io/68mgf/download
 ```
@@ -81,10 +81,40 @@ Discuss the results
 head -n 20 mg_vs_zebrafish.tsv
 wc -l mg_vs_zebrafish.tsv
 ```
+Tophits
+```
+## BLASTP Results (mgProteome vs Zebrafish protein database)
+
+**Output file:** `mg_vs_zebrafish.tsv` (tabular BLASTP results)
+
+### Example top hits (first few lines)
+From `mg_vs_zebrafish.tsv`, the strongest hits included:
+
+- **MG_002 → DnaJ/Hsp40 family proteins (Danio rerio)**
+  - Best hit: *DnaJ subfamily A member 2-like*  
+    **49.153% identity**, **59 aa** alignment, **E = 1.34e-09**, **bitscore = 60.1**
+  - Additional significant hits to related proteins (dnaJ homolog subfamily A member 2/1/3) with E-values around **10⁻⁹–10⁻⁸**.
+
+- **MG_003 → DNA topoisomerase II proteins (Danio rerio)**
+  - Best hit: *DNA topoisomerase 2-beta*  
+    **27.571% identity**, **671 aa** alignment, **E = 1.26e-34**, **bitscore = 142**
+  - Also matched *DNA topoisomerase 2-alpha*  
+    **25.649% identity**, **616 aa** alignment, **E = 2.41e-31**, **bitscore = 132**
+
+- **MG_004 → DNA topoisomerase 2-beta (Danio rerio)**
+  - Best hit: *DNA topoisomerase 2-beta*  
+    **25.962% identity**, **312 aa** alignment, **E = 2.62e-17**, **bitscore = 88.6**
+
+### Interpretation / Discussion
+- **E-value** indicates statistical significance (smaller is better).  
+  MG_003 has extremely low E-values (**10⁻³⁴**), supporting strong homology to zebrafish Topoisomerase II.
+- **% identity + alignment length** should be interpreted together.  
+  MG_003 has moderate identity (~27%) but very long alignments (616–671 aa), which strongly supports true homology.
+- MG_002 matches DnaJ/Hsp40 proteins over a shorter region (~59–64 aa), suggesting a **conserved domain-level match** within the DnaJ family.
+
+```
 E-value (smaller = stronger match)
-
 Bitscore (higher = stronger)
-
 % identity and alignment length (higher/longer = more convincing)
 
 Run the same coimmand in diamind 
