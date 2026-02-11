@@ -1,8 +1,12 @@
-Dowload zebra fish genome 
+Load the program BLAST
+```
+module load BLAST+/2.14.1-gompi-2023a
+```
+Download zebrafish protein sequences 
 ```
 curl -o zebrafish.1.protein.faa.gz -L https://osf.io/68mgf/download
 ```
-unzip the seq
+unzip the downloaded file
 ```
 gunzip zebrafish.1.protein.faa.gz
 ```
