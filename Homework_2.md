@@ -90,8 +90,8 @@ Best hit: DnaJ subfamily A member 2-like 49.153% identity, 59 aa alignment, E = 
 
 MG_003 → DNA topoisomerase II proteins
 Best hit: DNA topoisomerase 2-beta 27.571% identity, 671 aa alignment, E = 1.26e-34, bitscore = 142
-Also matched *DNA topoisomerase 2-alpha 25.649% identity, 616 aa alignment, E = 2.41e-31, bitscore = 132
-
+Also matched DNA topoisomerase 2-alpha 25.649% identity, 616 aa alignment, E = 2.41e-31, bitscore = 132
+```
 
 Interpretation / Discussion
 ```
