@@ -106,9 +106,29 @@ Bitscore (higher = stronger)
 % identity and alignment length (higher/longer = more convincing)
 ```
 Run the same command in diamond 
+Load Diamond 
 ```
+ml DIAMOND/2.1.15-GCC-13.3.0
+```
+Make the diamond protein database 
+```
+diamond makedb --in zebrafish.1.protein.faa -d zebrafish1_diamondDB
+ls -lh zebrafish1_diamondDB.dmnd
 
 ```
+Run the diamond BLASTp comparison
+```
+diamond blastp \
+  -q mgProteome.fasta \
+  -d zebrafish1_diamondDB.dmnd \
+  -o mg_vs_zebrafish_diamond.tsv \
+  -f 6 qseqid sseqid pident length qstart qend sstart send evalue bitscore stitle \
+  -e 1e-5 \
+  -k 5 \
+  -p 1
+```
+
+
 
 
 
