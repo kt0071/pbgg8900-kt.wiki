@@ -129,8 +129,13 @@ diamond blastp \
   -k 5 \
   -p 1
 ```
+Overall difference in number of hits 
+```
+DIAMOND: 356 lines (mg_vs_zebrafish_diamond.tsv)
 
-
+BLASTp: 695 lines (mg_vs_zebrafish.tsv)
+it means that Blast is more sensitive than diamond and gives more hits. 
+```
 
 
 
