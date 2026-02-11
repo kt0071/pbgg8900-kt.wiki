@@ -136,7 +136,18 @@ DIAMOND: 356 lines (mg_vs_zebrafish_diamond.tsv)
 BLASTp: 695 lines (mg_vs_zebrafish.tsv)
 it means that Blast is more sensitive than diamond and gives more hits. 
 ```
+Top hits are consistent
+```
+MG_002 (DnaJ/Hsp40 family)
+BLAST best hit: ~49.153% identity, ~59 aa, E ~1e-9
+DIAMOND best hit: ~48.3% identity, 60 aa, E ~3.83e-10
+Same protein family and same top zebrafish proteins.
 
+MG_003 (DNA topoisomerase II beta/alpha)
+BLAST: E ~1.26e-34, bitscore 142, length 671, ~27.6% identity
+DIAMOND: E ~1.52e-33, bitscore 139, length 671, ~27.4% identity
+Same top proteins, almost identical alignment length and identity; only small score/evalue differences.
+```
 
 
 
