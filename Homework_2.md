@@ -1,3 +1,5 @@
+Important note:"I used ChatGPT as a learning aid to understand the BLAST/DIAMOND workflow, troubleshoot command syntax, and help organize the steps for this assignment. All commands were run by me on the cluster and the results were generated from my own outputs."
+
 Download zebrafish protein sequences 
 ```
 curl -o zebrafish.1.protein.faa.gz -L https://osf.io/68mgf/download
