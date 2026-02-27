@@ -74,3 +74,8 @@ Key ideas:
 Example:
 ```bash
 cd /scratch/<yourID>/path/to/rose
+
+## Submit the job 
+```
+sbatch scripts/rosedata.sh
+```
