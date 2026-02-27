@@ -172,13 +172,4 @@ while read -r SRR; do
     echo "WARNING: No ${SRR}_*.fastq produced. Check logs."
   fi
 
-done < "$LIST"
-# Skip if already done
-if [[ -f "${SRR}_1.fastq.gz" && -f "${SRR}_2.fastq.gz" ]]; then
-  echo "SKIP (already have gz fastqs): $SRR"
-  continue
-fi
-echo
-echo "Finished: $(date)"
-echo "Done."
 ```
