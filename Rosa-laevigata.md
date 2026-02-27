@@ -70,7 +70,7 @@ Key ideas:
 
 ## 5) How to run on Sapelo2
 
-### A) Go to your project directory (on Sapelo2)
+### Go to your project directory (on Sapelo2)
 Example:
 ```bash 
 cd /scratch/<yourID>/path/to/rose
@@ -80,3 +80,8 @@ cd /scratch/<yourID>/path/to/rose
 ```
 sbatch scripts/rosedata.sh
 ```
+## Check the job status
+``` 
+squeue -u $USER(user means id)
+```
+## 
