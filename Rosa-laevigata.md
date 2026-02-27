@@ -107,3 +107,78 @@ if [[ ! -f "$SRAFILE" ]]; then
   exit 1
 fi
 ```
+## Batch script for downloading srr files and converting them to fastq and compressing fastq files 
+```
+#!/bin/bash
+#SBATCH --job-name=rosedata
+#SBATCH --partition=batch
+#SBATCH --mail-type=FAIL,BEGIN,END
+#SBATCH --mail-user=kt91875@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=120G
+#SBATCH --time=24:00:00
+#SBATCH --output=slurm-%j.out
+#SBATCH --error=slurm-%j.err
+
+set -euo pipefail
+
+module purge
+module load SRA-Toolkit/3.2.0-gompi-2024a
+
+cd "$SLURM_SUBMIT_DIR"
+
+LIST="rose_gen.txt"
+THREADS="${SLURM_CPUS_PER_TASK}"
+
+echo "Started: $(date)"
+echo "Running in: $(pwd)"
+echo "List file: $LIST"
+echo "Threads: $THREADS"
+echo
+
+# 1) Download .sra for all SRRs in the list (no size limit)
+prefetch --max-size u --option-file "$LIST" --output-directory .
+
+echo
+echo "Prefetch finished: $(date)"
+echo "Now converting to FASTQ..."
+echo
+
+# 2) Convert each SRR to FASTQ (paired reads split into _1/_2)
+while read -r SRR; do
+  [[ -z "$SRR" ]] && continue
+
+  echo "-----------------------------"
+  echo "Converting: $SRR  ($(date))"
+
+  SRAFILE="./$SRR/$SRR.sra"
+  if [[ ! -f "$SRAFILE" ]]; then
+    echo "ERROR: Missing $SRAFILE"
+    exit 1
+  fi
+
+  # Convert
+  fasterq-dump "$SRAFILE" \
+    --split-files \
+    --threads "$THREADS" \
+    --outdir .
+
+  # Compress FASTQ
+  if ls "${SRR}"_*.fastq >/dev/null 2>&1; then
+    gzip -f "${SRR}"_*.fastq
+    ls -lh "${SRR}"_*.fastq.gz
+  else
+    echo "WARNING: No ${SRR}_*.fastq produced. Check logs."
+  fi
+
+done < "$LIST"
+# Skip if already done
+if [[ -f "${SRR}_1.fastq.gz" && -f "${SRR}_2.fastq.gz" ]]; then
+  echo "SKIP (already have gz fastqs): $SRR"
+  continue
+fi
+echo
+echo "Finished: $(date)"
+echo "Done."
+```
