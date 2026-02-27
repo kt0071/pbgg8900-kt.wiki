@@ -84,4 +84,26 @@ sbatch scripts/rosedata.sh
 ``` 
 squeue -u $USER(user means id)
 ```
-## 
+## Inspect the logs
+```
+ls -lh slurm-*.out slurm-*.err
+tail -n 50 slurm-<JOBID>.out
+tail -n 50 slurm-<JOBID>.err
+```
+## Running batch script
+```
+sbatch scripts/rosedata.sh
+```
+
+## Notes on loop and verification 
+```
+while read -r SRR; do
+  # commands run once per SRR
+done < "$LIST"
+```
+```
+if [[ ! -f "$SRAFILE" ]]; then
+  echo "ERROR: Missing $SRAFILE"
+  exit 1
+fi
+```
