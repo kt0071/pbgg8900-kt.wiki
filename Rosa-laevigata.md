@@ -72,8 +72,9 @@ Key ideas:
 
 ### A) Go to your project directory (on Sapelo2)
 Example:
-```bash
+```bash 
 cd /scratch/<yourID>/path/to/rose
+```
 
 ## Submit the job 
 ```
