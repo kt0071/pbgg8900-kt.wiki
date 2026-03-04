@@ -173,13 +173,12 @@ while read -r SRR; do
   fi
 
 ```
-```
+
 # Rosa laevigata (Cherokee rose) – Downloading SRA datasets on Sapelo2 (UGA) and converting to FASTQ
 
 This repository documents my complete workflow to reproduce the **data-download and conversion step** from the Rosa laevigata genome paper.  
 I downloaded sequencing runs from NCBI SRA, converted `.sra` files to FASTQ/FASTQ.GZ on **Sapelo2** using **SLURM + SRA Toolkit**, handled time-limit failures, resumed incomplete downloads, and recorded which dataset produced paired FASTQs vs a single FASTQ.
 
----
 
 ## 1) Paper context (what I used from the paper)
 
@@ -189,7 +188,7 @@ The paper states that the sequencing data are deposited in **NCBI SRA** under a 
 - PacBio long-read sequencing (Sequel IIe)
 - (RNA-seq exists in the paper too, but not included in my download list here)
 
----
+
 
 ## 2) Datasets downloaded (what is what)
 
@@ -213,7 +212,7 @@ I downloaded 3 datasets:
 - Accession: **SRX24803145**
 - Purpose in pipeline: **primary genome assembly** (HiFi/SMRT long reads → contigs)
 
----
+```
 
 ## 3) Why two datasets produced `_1/_2.fastq.gz` but one produced a single `.fastq.gz`
 
