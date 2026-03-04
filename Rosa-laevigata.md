@@ -173,3 +173,66 @@ while read -r SRR; do
   fi
 
 ```
+```
+# Rosa laevigata (Cherokee rose) – Downloading SRA datasets on Sapelo2 (UGA) and converting to FASTQ
+
+This repository documents my complete workflow to reproduce the **data-download and conversion step** from the Rosa laevigata genome paper.  
+I downloaded sequencing runs from NCBI SRA, converted `.sra` files to FASTQ/FASTQ.GZ on **Sapelo2** using **SLURM + SRA Toolkit**, handled time-limit failures, resumed incomplete downloads, and recorded which dataset produced paired FASTQs vs a single FASTQ.
+
+---
+
+## 1) Paper context (what I used from the paper)
+
+The paper states that the sequencing data are deposited in **NCBI SRA** under a project accession, and include:
+- Illumina short reads (genome sequencing)
+- Hi-C sequencing data
+- PacBio long-read sequencing (Sequel IIe)
+- (RNA-seq exists in the paper too, but not included in my download list here)
+
+---
+
+## 2) Datasets downloaded (what is what)
+
+I downloaded 3 datasets:
+
+### Dataset A — Hi-C sequencing (Rosa laevigata)
+- Platform: **ILLUMINA (NovaSeq 6000)**
+- 335.8M spots, 100.8G bases, ~30.9Gb download
+- Accession: **SRX24805347**
+- Purpose in pipeline: **Hi-C scaffolding** (ordering/orienting contigs into chromosomes)
+
+### Dataset B — Genome short-read sequencing (Rosa laevigata)
+- Platform: **ILLUMINA (NovaSeq 6000)**
+- 177M spots, 53.1G bases, ~16.6Gb download
+- Accession: **SRX24803190**
+- Purpose in pipeline: **k-mer genome survey + validation/polishing support**
+
+### Dataset C — Genome long-read sequencing (Rosa laevigata)
+- Platform: **PACBIO_SMRT (Sequel IIe)**
+- 1.9M spots, 36.7G bases, ~26.4Gb download
+- Accession: **SRX24803145**
+- Purpose in pipeline: **primary genome assembly** (HiFi/SMRT long reads → contigs)
+
+---
+
+## 3) Why two datasets produced `_1/_2.fastq.gz` but one produced a single `.fastq.gz`
+
+### Illumina NovaSeq (paired-end) → TWO FASTQ files
+Illumina sequencing is commonly **paired-end**: each DNA fragment is read from both ends.
+So tools produce:
+
+- `SRRxxxx_1.fastq.gz` (Read 1)
+- `SRRxxxx_2.fastq.gz` (Read 2)
+
+This applies to **both**:
+- Hi-C Illumina reads (still paired-end sequencing)
+- Genome Illumina short reads
+
+### PacBio SMRT (single-molecule long reads) → ONE FASTQ file
+PacBio SMRT/HiFi reads come from **single DNA molecules** (long reads).  
+There is no “read 1/read 2” concept like Illumina paired-end fragments. Therefore output is:
+
+- `SRRxxxx.fastq.gz` (single file)
+
+
+```
