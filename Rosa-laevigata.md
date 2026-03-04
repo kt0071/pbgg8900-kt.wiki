@@ -212,7 +212,6 @@ I downloaded 3 datasets:
 - Accession: **SRX24803145**
 - Purpose in pipeline: **primary genome assembly** (HiFi/SMRT long reads → contigs)
 
-```
 
 ## 3) Why two datasets produced `_1/_2.fastq.gz` but one produced a single `.fastq.gz`
 
@@ -233,5 +232,3 @@ There is no “read 1/read 2” concept like Illumina paired-end fragments. Ther
 
 - `SRRxxxx.fastq.gz` (single file)
 
-
-```
