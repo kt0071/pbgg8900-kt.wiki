@@ -241,3 +241,68 @@ I calculated basic assembly statistics for two hifiasm outputs using BBMap `stat
 module load BBMap/39.19-GCC-13.3.0
 stats.sh Hifiasm_output_Hi-C.hic1.bp.p_ctg.fasta threads=$SLURM_CPUS_PER_TASK usejni=t > Hifiasm_output1.bp.p_ctg.stats.txt
 stats.sh Hifiasm_output_Hi-C.hic2.bp.p_ctg.fasta threads=$SLURM_CPUS_PER_TASK usejni=t > Hifiasm_output2.bp.p_ctg.stats.txt
+
+
+
+
+<html><head></head><body>
+Metric | hic1 (Hifiasm_output1) | hic2 (Hifiasm_output2) | Notes
+-- | -- | -- | --
+Total scaffolds/contigs | 29 / 29 | 10 / 10 | Fewer contigs often means higher contiguity
+Total assembly length | 1,649,276 bp (1.649 Mb) | 754,262 bp (0.754 Mb) | hic1 is larger (contains more sequence)
+Gaps (N%) | 0.000% | 0.000% | No gaps reported
+N50 / L50 | 56.192 Kbp / 9 | 133.287 Kbp / 2 | hic2 has higher N50 (more contiguous among its contigs)
+N90 / L90 | 35.992 Kbp / 24 | 35.916 Kbp / 8 | Similar N90 lengths
+Max contig/scaffold | 299.379 Kbp | 299.379 Kbp | Same maximum length
+# scaffolds > 50 Kbp | 9 | 4 |  
+% genome in >50 Kbp scaffolds | 51.83% | 71.73% | hic2 has a larger fraction in long scaffolds
+GC content (mean ± stdev) | 0.3990 ± 0.0314 | 0.4214 ± 0.0526 | Reported by BBMap
+
+</body></html>
+
+
+Interpretation (what these numbers mean)
+
+hic1 contains more total sequence (1.649 Mb) compared to hic2 (0.754 Mb).
+This suggests hic1 includes more assembled content (or fewer filters removed).
+
+hic2 is more contiguous in the sense that it has higher N50 (133.287 Kbp) and lower L50 (2) than hic1 (N50 56.192 Kbp, L50 9).
+That means fewer contigs account for half of the assembly length.
+
+Both assemblies have no gaps (0% N) and share the same maximum contig length (299.379 Kbp).
+
+Raw stats.sh outputs (highlights)
+
+Hifiasm_output1.bp.p_ctg.stats.txt (hic1)
+
+Main genome scaffold total: 29
+
+Main genome scaffold sequence total: 1.649 Mb
+
+Main genome scaffold N/L50: 9 / 56.192 Kbp
+
+Max scaffold length: 299.379 Kbp
+
+GC: 0.3990 (stdev 0.0314)
+
+Hifiasm_output2.bp.p_ctg.stats.txt (hic2)
+
+Main genome scaffold total: 10
+
+Main genome scaffold sequence total: 0.754 Mb
+
+Main genome scaffold N/L50: 2 / 133.287 Kbp
+
+Max scaffold length: 299.379 Kbp
+
+GC: 0.4214 (stdev 0.0526)
+
+
+---
+
+### Quick note (so your write-up is accurate)
+These totals (1.649 Mb and 0.754 Mb) are **very small** compared to a full rose genome (~500 Mb in the paper). So in your GitHub page, it may be worth adding one sentence like:
+
+> “These `bp.p_ctg.fasta` files appear to be partial/filtered contig sets (not the full final genome assembly), so the sizes are much smaller than the final reference genome.”
+
+If you want, paste the file names **exactly** and their sizes (`ls -lh Hifiasm_output_Hi-C.hic1.bp.p_ctg.fasta ...`) and I’ll add a clean explanation of what these files likely represent in your pipeline.
