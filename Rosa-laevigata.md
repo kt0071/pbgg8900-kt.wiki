@@ -232,3 +232,12 @@ There is no “read 1/read 2” concept like Illumina paired-end fragments. Ther
 
 - `SRRxxxx.fastq.gz` (single file)
 
+## Assembly statistics (BBMap `stats.sh`)
+
+I calculated basic assembly statistics for two hifiasm outputs using BBMap `stats.sh`.
+
+### Commands used
+```bash
+module load BBMap/39.19-GCC-13.3.0
+stats.sh Hifiasm_output_Hi-C.hic1.bp.p_ctg.fasta threads=$SLURM_CPUS_PER_TASK usejni=t > Hifiasm_output1.bp.p_ctg.stats.txt
+stats.sh Hifiasm_output_Hi-C.hic2.bp.p_ctg.fasta threads=$SLURM_CPUS_PER_TASK usejni=t > Hifiasm_output2.bp.p_ctg.stats.txt
