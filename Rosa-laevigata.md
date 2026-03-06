@@ -306,3 +306,40 @@ These totals (1.649 Mb and 0.754 Mb) are **very small** compared to a full rose 
 > “These `bp.p_ctg.fasta` files appear to be partial/filtered contig sets (not the full final genome assembly), so the sizes are much smaller than the final reference genome.”
 
 If you want, paste the file names **exactly** and their sizes (`ls -lh Hifiasm_output_Hi-C.hic1.bp.p_ctg.fasta ...`) and I’ll add a clean explanation of what these files likely represent in your pipeline.
+
+
+
+
+## Assembly statistics (hifiasm contigs only, without Hi-C scaffolding)
+
+I computed assembly statistics for the **hifiasm-only contig assembly** (before Hi-C scaffolding) using BBMap `stats.sh`.
+
+### Key results (hifiasm only)
+
+| Metric | hifiasm-only assembly | Notes |
+|---|---:|---|
+| Total scaffolds/contigs | 36 / 36 | Each scaffold equals contig here (no gaps) |
+| Total assembly length | 1,934,956 bp (1.935 Mb) | Total size of this contig set |
+| Gaps (N%) | 0.000% | No gaps reported |
+| N50 / L50 | 49.088 Kbp / 12 | 12 contigs contain 50% of total length |
+| N90 / L90 | 35.916 Kbp / 30 | 30 contigs contain 90% of total length |
+| Max contig/scaffold | 299.379 Kbp | Longest contig size |
+| # scaffolds > 50 Kbp | 11 | |
+| % genome in >50 Kbp scaffolds | 49.78% | Fraction of assembly in contigs >50 Kbp |
+| GC content (mean ± stdev) | 0.3981 ± 0.0331 | Base composition summary |
+
+### Interpretation
+
+- This **hifiasm-only** assembly contains **36 contigs** totaling **~1.935 Mb** with **0% gaps**.
+- The **N50 is 49.088 Kbp** (L50 = 12), meaning half of the assembly length is contained in the 12 longest contigs.
+- The **maximum contig length** is **299.379 Kbp**.
+- About **49.78%** of the assembly is contained in contigs longer than **50 Kbp**.
+
+### Raw `stats.sh` highlights (hifiasm only)
+
+- Main genome scaffold total: 36  
+- Main genome scaffold sequence total: 1.935 Mb  
+- Main genome scaffold N/L50: 12 / 49.088 Kbp  
+- Main genome scaffold N/L90: 30 / 35.916 Kbp  
+- Max scaffold length: 299.379 Kbp  
+- GC: 0.3981 (stdev 0.0331)
